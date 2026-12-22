@@ -1,0 +1,46 @@
+/* Glass Reef GP page shell: the lagoon fills the window, the canvas keeps 16:9. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #06283d; }
+body {
+  font-family: "Trebuchet MS", Verdana, system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 500px at 50% -10%, #ff9e7a 0%, transparent 60%),
+    linear-gradient(#0b4a63, #06283d);
+}
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(140, 240, 230, 0.25);
+  background: #79d8e8;
+}
+#touch-controls {
+  position: absolute;
+  inset: auto 0 14px 0;
+  display: none;
+  justify-content: space-between;
+  padding: 0 22px;
+  pointer-events: none;
+}
+#touch-controls button {
+  pointer-events: auto;
+  width: 84px;
+  height: 64px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  background: rgba(6, 60, 80, 0.55);
+  color: #fff;
+  font: 800 20px "Trebuchet MS", Verdana, sans-serif;
+}
+@media (pointer: coarse) {
+  #touch-controls { display: flex; }
+}
